@@ -1,5 +1,12 @@
 package org.globaltester.base.util;
 
+import java.io.IOException;
+import java.io.LineNumberReader;
+import java.io.StringReader;
+
+import org.globaltester.logging.BasicLogger;
+import org.globaltester.logging.tags.LogLevel;
+
 public class StringUtil {
 
 	/**
@@ -122,5 +129,22 @@ public class StringUtil {
 			b[i] = (byte) v;
 		}
 		return b;
+	}
+
+	public static String addLineNumbers(String code) {
+		var max = String.valueOf(new LineNumberReader(new StringReader(code)).lines().count()).length();
+		try (var lineNumberReader = new LineNumberReader(new StringReader(code))){
+			// first line should be 0
+			lineNumberReader.setLineNumber(-1);
+			String current;
+			var numbered = new StringBuffer();
+			while ((current = lineNumberReader.readLine()) != null) {
+				numbered.append(String.format("%" + max + "d", lineNumberReader.getLineNumber()) + ": " + current + System.lineSeparator());
+			}
+			return numbered.toString();
+		} catch (IOException e) {
+			BasicLogger.log(StringUtil.class, "Could not get line numbers for code", LogLevel.WARN);
+			return code;
+		}
 	}
 }
