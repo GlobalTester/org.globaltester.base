@@ -3,7 +3,7 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>org.globaltester</groupId>
   <artifactId>org.globaltester.base.releng</artifactId>
-  <version>4.1.5-SNAPSHOT</version>
+  <version>4.1.6-SNAPSHOT</version>
   <packaging>pom</packaging>
   <modules>
     <module>../../org.globaltester.base/org.globaltester.base</module>
