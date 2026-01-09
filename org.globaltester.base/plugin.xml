@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?eclipse version="3.2"?>
 <plugin>
-   <extension-point id="org.globaltester.base.document.export.exportData" name="Document Export Data" schema="schema/org.globaltester.base.document.export.exporters.exsd"/>
+   <extension-point id="org.globaltester.base.document.export.exportdata" name="Document Export Data" schema="schema/org.globaltester.base.document.export.exporters.exsd"/>
 </plugin>
