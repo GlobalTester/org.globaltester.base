@@ -9,6 +9,7 @@ Require-Bundle: org.eclipse.core.runtime,
  org.eclipse.ui,
  org.eclipse.ui.cheatsheets
 Bundle-ActivationPolicy: lazy
+Bundle-RequiredExecutionEnvironment: JavaSE-17
 Bundle-Activator: org.globaltester.base.doc.Activator
 Export-Package: org.globaltester.base.doc.help
 Automatic-Module-Name: org.globaltester.base.doc
